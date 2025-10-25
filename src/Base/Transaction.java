@@ -3,10 +3,10 @@ package Base;
 import java.time.LocalDateTime;
 
 public class Transaction {
-    private String type;
-    private double amount;
-    private LocalDateTime date;
-    private String description;
+    private final String type;
+    private final double amount;
+    private final LocalDateTime date;
+    private final String description;
 
     public Transaction(String type, double amount, String description) {
         this.type = type;

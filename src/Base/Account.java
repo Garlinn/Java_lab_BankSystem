@@ -5,13 +5,13 @@ import java.util.List;
 
 public class Account {
     private final int accountId;
-    private final String ownerName;
+    private final String Name;
     private double balance;
     private final List<Transaction> transactions;
 
-    public Account(int accountId, String ownerName) {
+    public Account(int accountId, String Name) {
         this.accountId = accountId;
-        this.ownerName = ownerName;
+        this.Name = Name;
         this.balance = 0.0;
         this.transactions = new ArrayList<>();
     }
@@ -20,8 +20,8 @@ public class Account {
         return accountId;
     }
 
-    public String getOwnerName() {
-        return ownerName;
+    public String getName() {
+        return Name;
     }
 
     public double getBalance() {
@@ -61,11 +61,11 @@ public class Account {
     }
 
     public void showBalance() {
-        System.out.println("Баланс счёта №" + accountId + " (" + ownerName + "): " + balance + " у.е.");
+        System.out.println("Баланс счёта №" + accountId + " (" + Name + "): " + balance + " у.е.");
     }
 
     @Override
     public String toString() {
-        return "Счёт №" + accountId + " | Владелец: " + ownerName + " | Баланс: " + balance + " у.е.";
+        return "Счёт №" + accountId + " | Название: " + Name + " | Баланс: " + balance + " у.е.";
     }
 }

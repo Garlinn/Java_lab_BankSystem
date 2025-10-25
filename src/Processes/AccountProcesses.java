@@ -14,19 +14,15 @@ public class AccountProcesses {
         this.transactionProcesses = transactionProcesses;
     }
 
-    public Account createAccount(String ownerName) {
-        Account account = new Account(nextId++, ownerName);
+    public Account createAccount(String Name) {
+        Account account = new Account(nextId++, Name);
         accounts.put(account.getAccountId(), account);
-        System.out.println("Создан счёт №" + account.getAccountId() + " для " + ownerName);
+        System.out.println("Создан счёт №" + account.getAccountId() + " для " + Name);
         return account;
     }
 
     public Account findAccountById(int id) {
         return accounts.get(id);
-    }
-
-    public Collection<Account> getAllAccounts() {
-        return accounts.values();
     }
 
     public void deposit(int id, double amount) {
@@ -64,10 +60,18 @@ public class AccountProcesses {
         acc.showBalance();
     }
 
+    public double getTotalBalance() {
+        return accounts.values().stream().mapToDouble(Account::getBalance).sum();
+    }
+    public void showTotalBalance() {
+        double total = getTotalBalance();
+        System.out.printf("Общая сумма средств на всех счетах: %.2f у.е.%n", total);
+    }
+
     public List<Account> searchAccounts(String keyword) {
         List<Account> results = new ArrayList<>();
         for (Account acc : accounts.values()) {
-            if (acc.getOwnerName().toLowerCase().contains(keyword.toLowerCase())) {
+            if (acc.getName().toLowerCase().contains(keyword.toLowerCase())) {
                 results.add(acc);
             }
         }

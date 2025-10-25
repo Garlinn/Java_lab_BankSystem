@@ -68,29 +68,30 @@ public class TransactionProcesses {
 
 // комбинированный поиск
 
-    public List<Transaction> findByAttributes(
-            String type,
-            Double minAmount,
-            Double maxAmount,
-            String startDate,
-            String endDate,
-            String keyword
-    ) {
-        return allTransactions.stream()
-                .filter(t -> {
-                    if (type != null && !t.getType().equalsIgnoreCase(type)) return false;
-                    if (minAmount != null && t.getAmount() < minAmount) return false;
-                    if (maxAmount != null && t.getAmount() > maxAmount) return false;
-
+    public List<Transaction> findByAttributes(String type, Double minAmount, Double maxAmount, String startDate, String endDate, String keyword) {
+        return allTransactions.stream().filter(t -> {
+                    if (type != null && !t.getType().equalsIgnoreCase(type)) {
+                        return false;
+                    }
+                    if (minAmount != null && t.getAmount() < minAmount) {
+                        return false;
+                    }
+                    if (maxAmount != null && t.getAmount() > maxAmount) {
+                        return false;
+                    }
                     String dateOnly = t.getDate().toLocalDate().toString();
-                    if (startDate != null && dateOnly.compareTo(startDate) < 0) return false;
-                    if (endDate != null && dateOnly.compareTo(endDate) > 0) return false;
-
-                    if (keyword != null && !t.getDescription().toLowerCase().contains(keyword.toLowerCase())) return false;
+                    if (startDate != null && dateOnly.compareTo(startDate) < 0) {
+                        return false;
+                    }
+                    if (endDate != null && dateOnly.compareTo(endDate) > 0) {
+                        return false;
+                    }
+                    if (keyword != null && !t.getDescription().toLowerCase().contains(keyword.toLowerCase())) {
+                        return false;
+                    }
 
                     return true;
-                })
-                .collect(Collectors.toList());
+                }).collect(Collectors.toList());
     }
 
     public void searchByMultipleAttributes() {

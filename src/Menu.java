@@ -22,10 +22,11 @@ public class Menu {
                 case 2 -> depositMoney();
                 case 3 -> withdrawMoney();
                 case 4 -> showBalance();
-                case 5 -> listAccountTransactions();
-                case 6 -> listAllTransactions();
-                case 7 -> searchTransactions();
-                case 8 -> searchAccounts();
+                case 5 -> accountProcesses.showTotalBalance();
+                case 6 -> listAccountTransactions();
+                case 7 -> listAllTransactions();
+                case 8 -> searchTransactions();
+                case 9 -> searchAccounts();
                 case 0 -> {
                     System.out.println("Выход из программы...");
                     return;
@@ -36,21 +37,22 @@ public class Menu {
     }
 
     private void printMenu() {
-        System.out.println("\n=== БАНКОВСКАЯ СИСТЕМА ===");
+        System.out.println("\n=== БАНК ===");
         System.out.println("1. Открыть счёт");
         System.out.println("2. Положить деньги");
         System.out.println("3. Снять деньги");
         System.out.println("4. Показать баланс");
-        System.out.println("5. Вывести транзакции одного счёта");
-        System.out.println("6. Вывести все транзакции");
-        System.out.println("7. Искать транзакцию по атрибутам");
-        System.out.println("8. Искать счёт по атрибутам");
+        System.out.println("5. Показать общую сумму средств");
+        System.out.println("6. Вывести транзакции одного счёта");
+        System.out.println("7. Вывести все транзакции");
+        System.out.println("8. Искать транзакцию по атрибутам");
+        System.out.println("9. Искать счёт по атрибутам");
         System.out.println("0. Выход");
     }
 
     private void openAccount() {
         System.out.println("== Открытие счёта ==");
-        String name = Input.readString("Введите имя владельца: ");
+        String name = Input.readString("Введите название: ");
         Account acc = accountProcesses.createAccount(name);
         System.out.println("Счёт успешно создан: " + acc);
     }
@@ -142,7 +144,7 @@ public class Menu {
 
     private void searchAccounts() {
         System.out.println("== Поиск счёта ==");
-        String keyword = Input.readString("Введите имя владельца: ");
+        String keyword = Input.readString("Введите название: ");
         List<Account> found = accountProcesses.searchAccounts(keyword);
 
         if (found.isEmpty()) {
